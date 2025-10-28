@@ -1,0 +1,83 @@
+@import "variables.less";
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: @font-family;
+}
+
+body {
+    background-color: @secondary-bg;
+}
+
+li {
+    list-style: none;
+}
+
+.container {
+    max-width: @container-max-width;
+    width: 100%;
+    margin: 0 auto;
+}
+
+header {
+    background-color: @primary-bg;
+    position: sticky;
+    top: 0;
+    left: 0;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 0;
+}
+
+.menu {
+    display: flex;
+}
+
+.menu li {
+    font-weight: bold;
+    margin-left: 24px;
+}
+
+.menu li a {
+    color: #fff;
+    text-decoration: none;
+}
+
+section {
+    padding: 56px 0;
+}
+
+.products {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(@grid-columns-desktop, 32.66%);
+    column-gap: @grid-gap-desktop;
+    row-gap: @row-gap;
+    width: 100%;
+}
+
+.product-item img {
+    width: 100%;
+    border-radius: @border-radius;
+}
+
+.product-button {
+    display: block;
+    background-color: @button-bg;
+    color: #fff;
+    text-align: center;
+    padding: 8px 0;
+    border-radius: @button-radius;
+    margin-top: 8px;
+    text-decoration: none;
+}
+
+@{escaped-selector} {
+    background-color: @button-hover-bg;
+}
