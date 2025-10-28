@@ -1,0 +1,10 @@
+{
+  "name": "tarefadoless",
+  "version": "1.0.0",
+  "scripts": {
+    "less": "lessc less/styles.less FrontEnd m17_supportmaterial_exercise_styles.css"
+  },
+  "devDependencies": {
+    "less": "^4.4.2"
+  }
+}

@@ -1,0 +1,14 @@
+node_modules/
+$Recycle.Bin/
+*.log
+*.tmp
+OneDriveTemp/
+.DS_Store
+Thumbs.db
+package-lock.json
+.env
+.vscode/
+*.pdf
+*.jpg
+*.docx
+*.svg
