@@ -1,20 +1,27 @@
 @import "variables.less";
+@import "maps.less";
 
+// ...existing code...
 @media screen and (max-width: 1023px) {
-    .container {
-        max-width: @container-max-width-mobile;
-    }
-    .products {
-        grid-template-columns: repeat(@grid-columns-tablet, 48.5%);
-        column-gap: @grid-gap-tablet;
-    }
+  .container {
+    max-width: @container-max-width-mobile;
+  }
+  .products {
+    grid-template-columns: repeat(@grid-columns-tablet, 1fr);
+    gap: @grid-gap-tablet;
+  }
 }
 
 @media screen and (max-width: 767px) {
-    .products {
-        display: block;
-    }
-    .product-item {
-        margin-bottom: 32px;
-    }
+  .products {
+    display: block;
+    grid-template-columns: repeat(@grid-columns-mobile, 1fr);
+    gap: @grid-gap-mobile;
+  }
+  .product-item {
+    margin-bottom: 32px;
+  }
+  .container {
+    padding: 0 8px;
+  }
 }

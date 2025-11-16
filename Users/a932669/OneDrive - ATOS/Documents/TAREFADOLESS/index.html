@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="branding">
+                <div style="display:flex; align-items:center; gap:16px;">
+                    <img src="/images/github.svg" alt="Logo" width="32" height="32" style="vertical-align:middle;" />
+                    <span style="font-size:2rem; font-weight:bold; color:#fff; vertical-align:middle;">Minha Loja</span>
+                </div>
+            </div>
+            <nav>
+                <ul class="menu">
+                    <li><a href="#">Início</a></li>
+                    <li><a href="#">Produtos</a></li>
+                </ul>
+                <ul class="social-menu">
+                    <li><a href="#"><img src="/images/github.svg" alt="GitHub" width="32" height="32" /></a></li>
+                    <li><a href="#"><img src="/images/instagram.svg" alt="Instagram" width="32" height="32" /></a></li>
+                    <li><a href="#"><img src="/images/linkedin.svg" alt="LinkedIn" width="32" height="32" /></a></li>
+                    <li><a href="#"><img src="/images/mail.svg" alt="Mail" width="32" height="32" /></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <section>
+        <div class="container">
+            <h2 style="text-align:center; color:#182C61; margin-bottom:32px;">Produtos</h2>
+            <ul class="products">
+                <li class="product-item">
+                    <h4 style="color:#182C61;">Produto Instagram</h4>
+                    <p style="color:#555;">Produto moderno para redes sociais.</p>
+                    <a href="#" class="product-button" data-img="/images/instagram.svg">Ver detalhes</a>
+                </li>
+                <li class="product-item">
+                    <h4 style="color:#182C61;">Produto LinkedIn</h4>
+                    <p style="color:#555;">Produto profissional para networking.</p>
+                    <a href="#" class="product-button" data-img="/images/linkedin.svg">Ver detalhes</a>
+                </li>
+                <li class="product-item">
+                    <h4 style="color:#182C61;">Produto Mail</h4>
+                    <p style="color:#555;">Produto para comunicação eficiente.</p>
+                    <a href="#" class="product-button" data-img="/images/mail.svg">Ver detalhes</a>
+                </li>
+                <li class="product-item">
+                    <h4 style="color:#182C61;">Produto GitHub</h4>
+                    <p style="color:#555;">Produto para desenvolvedores e projetos colaborativos.</p>
+                    <a href="#" class="product-button" data-img="/images/github.svg">Ver detalhes</a>
+                </li>
+            </ul>
+        </div>
+        <div id="modal" class="modal" style="display:none;">
+            <div class="modal-content">
+                <span class="close-modal" id="closeModal">&times;</span>
+                <img id="modalImg" src="" alt="Imagem grande" style="max-width:90vw; max-height:80vh; display:block; margin:0 auto;" />
+            </div>
+        </div>
+    </section>
+</body>
+<script>
+    document.querySelectorAll('.product-button').forEach(function(btn) {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            var imgSrc = btn.getAttribute('data-img');
+            document.getElementById('modalImg').src = imgSrc;
+            document.getElementById('modal').style.display = 'block';
+        });
+    });
+    document.getElementById('closeModal').onclick = function() {
+        document.getElementById('modal').style.display = 'none';
+        document.getElementById('modalImg').src = '';
+    };
+    window.onclick = function(event) {
+        var modal = document.getElementById('modal');
+        if (event.target == modal) {
+            modal.style.display = 'none';
+            document.getElementById('modalImg').src = '';
+        }
+    }
+</script>
+</html>
